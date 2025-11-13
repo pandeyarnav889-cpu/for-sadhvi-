@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Sadhvi 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Comic Sans MS', cursive, sans-serif;
+      background: linear-gradient(120deg,#ffe0e7 0%,#eafffa 100%);
+      min-height: 100vh;
+      margin: 0;
+      transition: background 0.7s;
+      overflow-x: hidden;
+    }
+    .card {
+      background: rgba(255,255,255,0.97);
+      border-radius: 32px;
+      box-shadow: 0 20px 62px #e1bbe6c2, 0 6px 29px #cfb9f5a6;
+      max-width: 680px;
+      width: 99vw;
+      padding: 54px 28px 38px 28px;
+      text-align: center;
+      position: relative;
+      margin: 22px auto;
+    }
+    .theme-bar { margin-bottom: 20px; }
+    .theme-btn {
+      background: linear-gradient(90deg, #f953a0 0%, #af7bfd 100%);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      font-size: 1.02em;
+      font-weight: bold;
+      padding: 9px 18px;
+      margin: 0 5px;
+      cursor: pointer;
+      box-shadow: 0 2px 7px #c2c4f088;
+      transition: background 0.19s;
+    }
+    .theme-btn:hover {background: linear-gradient(90deg, #af7bfd 0%, #f953a0 100%);}
+    .title {font-size: 2.8em;color: #c148cb;font-weight: bold;margin-bottom: 10px;}
+    .sub {font-size: 1.32em;color: #8a4892;margin-bottom: 26px;font-style: italic;letter-spacing: 0.5px;}
+    .heart {font-size: 2.4em;animation: pulse 1.2s infinite;margin-bottom: 10px;display:inline-block;}
+    @keyframes pulse {0%{transform:scale(1);}50%{transform:scale(1.15);color:#ff51a0;}100%{transform:scale(1);}}
+    #clock {font-size: 1.1em;color:#7a84b2;background:#f1e5ffba;border-radius:9px;padding:4px 9px 2px 12px;margin-bottom:17px;display:inline-block;}
+    .msg {font-size: 1.23em;line-height: 1.6;color: #534977;background: #fff3fa;border-radius: 16px;padding: 18px 11px;margin-bottom: 29px;border: 1.3px dashed #ffa4e2cc;box-shadow: 0 3px 14px #ffe6fa66;min-height: 96px;transition: background 0.6s;}
+    .typewriter {display: inline-block;border-right: 3px solid #d973d2;white-space: nowrap;overflow:hidden;animation: typewriter 2.5s steps(40,end) 1; font-size:1.3em;}
+    @keyframes typewriter {from {width: 0;} to {width: 100%;}}
+    .btn {background: linear-gradient(90deg, #f67a70 0%, #70b5fa 100%);color: #fff;border: none;border-radius: 17px;font-size: 1.15em;font-weight: bold;padding: 13px 32px;margin: 12px 9px;box-shadow: 0 3px 15px #dba7e8bb;cursor: pointer;outline: none;transition: background .15s;}
+    .btn:hover {background:linear-gradient(90deg,#9ad6b4 0%,#f67a70 100%);color: #6c0175;}
+    .output-box {display:none;border-radius:14px;padding:15px 12px;font-size:1.11em;margin-top:17px;box-shadow:0 5px 20px #b9ffeaa8;min-height:34px;background:#eeebff;color:#423f7d;}
+    .emoji-rain {position:fixed;left:50%;top:0;z-index:100;font-size:2em;animation:rainDrop 3s ease-in forwards;}
+    @keyframes rainDrop {from{top:-80px;} to{top:100vh;opacity:0;}}
+    .footer {font-size:1.11em;margin-top:32px;color:#b990cf;font-style:italic;opacity:0.85;}
+    .sound-icon {font-size:1.4em;vertical-align:middle;cursor:pointer;opacity:0.82;margin-left:8px;}
+    .share-btn {background:#98e5fc;color:#13547d;border:none;padding:7px 18px;border-radius:13px;cursor:pointer;font-size:0.98em; box-shadow:0 1.5px 7px #dca7e888; margin:4px 5px;}
+    .mem-wall {background:#fbf6e1; border-radius:13px; box-shadow:0 2.5px 14px #ffeab976; padding:10px 5px 11px 6px; margin:18px 2px 23px 2px; color:#784a15; font-size:1.06em;}
+    .party-btn {background:linear-gradient(90deg,#ffca4e,#61eefd);color:#763aac;}
+    .virtual-hug {margin:19px auto 9px auto;display:block;}
+    @media (max-width:640px){.card{max-width:97vw;padding:4vw 1vw 7vw 1vw;}.title{font-size:1.4em;}.sub{font-size:1em;}.msg{font-size:0.98em;}.btn{font-size:.96em;padding:9px 13px;}}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="theme-bar">
+      <button class="theme-btn" onclick="setTheme('dreamy');">Dreamy ✨</button>
+      <button class="theme-btn" onclick="setTheme('light');">Light ☀️</button>
+      <button class="theme-btn" onclick="setTheme('cricket');">Cricket 🏏</button>
+    </div>
+    <div class="title"><span id="main-title">For Sadhvi</span> <span class="heart">💖</span></div>
+    <div id="clock"></div>
+    <div class="sub" id="sub-title">the girl who makes the world brighter, just by being herself</div>
+    <div class="msg" id="main-msg">
+      <span class="typewriter">Hey! Enter your name to personalize this surprise page:</span>
+      <br><br>
+      <input id="nameInput" placeholder="Type your name..." style="font-size:1.1em;padding:7px 9px;border-radius:8px;outline:none;">
+      <button class="theme-btn" onclick="setName()">OK!</button>
+    </div>
+    <button class="btn" onclick="outputSurprise('secret')">Reveal a Secret</button>
+    <button class="btn" onclick="outputSurprise('joke')">Get a Cheesy Joke</button>
+    <button class="btn" onclick="outputSurprise('compliment')">Random Compliment</button>
+    <button class="btn" onclick="outputSurprise('quote')">Motivating Pick-me-up</button>
+    <button class="btn" onclick="showQuiz()">How Well Do You Know Me?</button>
+    <button class="btn" onclick="partyMode()" id="partyBtn">Party Mode 🎉</button>
+    <button class="btn virtual-hug" onclick="sendVirtualHug()">Send a Virtual Hug 🤗</button>
+    <span class="sound-icon" title="Click for fun sound!" onclick="playSound()">🔊</span>
+    <button class="share-btn" onclick="copySecret()">Copy Secret</button>
+    <button class="share-btn" onclick="shareWhatsApp()">Share on WhatsApp</button>
+    <div class="mem-wall" id="memWall"></div>
+    <div class="output-box" id="outputBox"></div>
+    <div class="footer" id="footer"></div>
+    <!-- Hidden Easter Egg -->
+    <span style="font-size:1.43em;cursor:pointer;opacity:.8;float:right;" onclick="easterEgg()" title="What's this?">🥚</span>
+    <!-- Quiz Section -->
+    <div class="output-box" id="quizSec" style="background:#f4fbe6;display:none;box-shadow:0 1.5px 14px #c9ffc896;">
+      <div class="quiz-q" id="quizQ"></div>
+      <div id="quizBtns"></div>
+      <div style="margin-top:10px;">
+        <button class="theme-btn" onclick="resetQuiz()" style="background:#ffe1a7;color:#8a6610;">Restart Quiz</button>
+        <button class="theme-btn" onclick="hideQuiz()">Close</button>
+      </div>
+      <div id="quizResult" style="margin-top:7px;color:#ba6a28;font-weight:bold;"></div>
+    </div>
+  </div>
+  <audio id="audio" preload="auto"><source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YYQAAAABaAD//5AAAP+gAAD/yAAA/4AAAP/A//8AAAAAAAD/4AAA//gAAP/YAAD/9AAA//kAAP/5AAD//gAA//gAAP/5AAD//gAA" type="audio/wav"></audio>
+  <script>
+    // LIVE CLOCK
+    function updateClock(){let d=new Date();document.getElementById('clock').textContent='🕒 '+d.toLocaleTimeString()+" — Every second with you counts!";}
+    setInterval(updateClock, 1000); updateClock();
+
+    // THEME SWITCH
+    function setTheme(theme){
+      let root=document.body;
+      if(theme==='dreamy'){root.style.background='linear-gradient(120deg,#ffe0e7 0%,#eafffa 100%)';}
+      else if(theme==='light'){root.style.background='linear-gradient(120deg,#fcffd6 0%,#e1ecec 100%)';}
+      else if(theme==='cricket'){root.style.background='linear-gradient(120deg,#e5fff2 0%,#d7f5ff 100%)';}
+      partyMode();
+      playSound();
+    }
+
+    // PERSONAL NAME INPUT
+    let userName='Sadhvi';
+    function setName(){
+      let val=document.getElementById('nameInput').value.trim();
+      if(val.length>0)userName=val;
+      document.getElementById('main-title').innerText="For "+userName;
+      document.getElementById('sub-title').innerText="the one who makes the world brighter, just by being "+userName;
+      document.getElementById('main-msg').innerHTML=`<span class="typewriter">Hey, ${userName}! Every moment with you feels special.<br>
+      You turn simple days into adventures—and even your late-night “hiii” makes everything better.<br><br>
+      <strong>Ready for surprises?</strong></span>`;
+      outputConfetti(); playSound();
+    }
+
+    // RANDOMIZED SURPRISES
+    const secrets=[()=>`My secret? I can't go a day without thinking about you, ${userName}.<br>Your laughter is my remedy; your smile, my happy place.<br>(PS: If you ever need a cricket teammate, pick me! 🏏)`,
+    ()=>`I re-read all your sweet messages, ${userName}, whenever I need to smile.<br>You really ARE my favorite notification!`,
+    ()=>`You don’t know this, ${userName}, but hearing from you turns every day awesome.<br>Even your “hiii” makes my heart race.`];
+    const jokes=[()=>`Why did I start playing cricket?<br>So I could catch your heart with every ball! 😂`,
+    ()=>`Are you made of gold? Because you scored a century in my heart, ${userName}! 🏏`,
+    ()=>`If love was a match, I’d want every over to be with you, ${userName}!`];
+    const compliments=[()=>`You’re the plot-twist my story needed, ${userName}. Surprise century—never expected, unforgettable!`,
+    ()=>`If smiles were runs, you’d break every record—daily.`,
+    ()=>`You ace the adorable & awesome game. Always.`];
+    const quotes=[()=>`“You have within you right now, everything you need to deal with whatever the world throws at you.”`,
+    ()=>`“You’re braver than you believe, stronger than you seem, and smarter than you think.”`,
+    ()=>`${userName}, you light up every room you’re in—don’t ever forget it!`];
+    function outputSurprise(type){
+      let i=Math.floor(Math.random()*3),txt="";
+      if(type=="secret")txt=secrets[i]();
+      else if(type=="joke")txt=jokes[i]();
+      else if(type=="compliment")txt=compliments[i]();
+      else if(type=="quote")txt=quotes[i]();
+      var box=document.getElementById('outputBox');
+      box.style.display='block';box.innerHTML=txt;outputConfetti();playSound();emojiRain();
+    }
+
+    // SOUND
+    function playSound(){
+      let a=document.getElementById('audio');a.currentTime=0;a.play();
+    }
+
+    // CONFETTI, FLOATING HEARTS, EMOJI RAIN
+    function outputConfetti(){for(let i=0;i<18;i++){let d=document.createElement("div");d.className="emoji-rain";d.textContent=["🎉","✨","💝","💙","💜","💗","💚","💛"][Math.floor(Math.random()*8)];d.style.left=(5+Math.random()*90)+"vw";document.body.appendChild(d);setTimeout(()=>d.remove(),2350);}let hrt=document.createElement("div");hrt.className="emoji-rain";hrt.textContent="💗";hrt.style.left=(6+Math.random()*88)+"vw";document.body.appendChild(hrt);setTimeout(()=>hrt.remove(),1900);}
+    function emojiRain(){for(let i=0;i<9;i++){let e=document.createElement("div");e.className="emoji-rain";e.textContent=["🌸","❤️","💛","💜","💖","🧡"][Math.floor(Math.random()*6)];e.style.left=(16+Math.random()*68)+"vw";document.body.appendChild(e);setTimeout(()=>e.remove(),3170);} }
+
+    // Emoji Trail
+    document.addEventListener('mousemove',e=>{let th=document.createElement("div");th.className="emoji-rain";th.textContent="💞";th.style.left=(e.clientX-8)+"px";th.style.top=(e.clientY-10)+"px";document.body.appendChild(th);setTimeout(()=>th.remove(),600);});
+    document.addEventListener('touchmove',e=>{if(e.touches.length){let t=e.touches[0];let th=document.createElement("div");th.className="emoji-rain";th.textContent="💞";th.style.left=(t.clientX-10)+"px";th.style.top=(t.clientY-10)+"px";document.body.appendChild(th);setTimeout(()=>th.remove(),800);}});
+
+    // SHARE BUTTONS
+    function copySecret(){
+      let txt=document.getElementById('outputBox').innerText||document.getElementById('main-msg').innerText;
+      navigator.clipboard.writeText(txt);
+      alert("Copied to clipboard!");
+    }
+    function shareWhatsApp(){
+      let txt=document.getElementById('outputBox').innerText||document.getElementById('main-msg').innerText;
+      window.open("https://wa.me/?text="+encodeURIComponent(txt));
+    }
+
+    // PARTY MODE!
+    function partyMode(){outputConfetti();emojiRain();document.body.style.background='linear-gradient(270deg,#ffca4e,#61eefd,#fd69a6,#e5e2fd)';}
+
+    // VIRTUAL HUG
+    function sendVirtualHug(){
+      var out=document.getElementById('outputBox');
+      out.style.display='block';out.innerHTML='🤗 <span style="font-size:1.8em;">Big Virtual Hug!</span> 🤗<br><img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" style="width:80%;border-radius:23px;margin-top:9px;">';outputConfetti();emojiRain();playSound();
+    }
+
+    // FOOTER: random fact
+    let facts=["You’re awesome.","Today’s going to be great!","Smiling looks good on you.","Handmade with extra love!","Did you know? You turn ordinary moments into magic."];
+    document.getElementById('footer').innerText=facts[Math.floor(Math.random()*facts.length)];
+
+    // MEMORY WALL
+    let moments=["First time you said 'hiii'—best DM ever.","Our funny cricket chat!","Your meme reply still makes me giggle.","The night we talked about anime for hours.","That epic music playlist you shared.","Your random ‘Good morning’ text!"];
+    document.getElementById('memWall').innerHTML="🖼️ <b>Memory Wall:</b> "+moments[Math.floor(Math.random()*moments.length)];
+
+    // HIDDEN EASTER EGG
+    function easterEgg(){
+      let out=document.getElementById('outputBox');
+      out.style.display='block'; out.innerHTML='<b>Super-secret message for you:</b><br><span style="font-size:1.2em;">“No matter what happens, you will always be my favorite person. More than the boundaries in cricket, you cross every wall into my heart!” ❤️</span>';outputConfetti();emojiRain();playSound();
+    }
+
+    // WISH GENERATOR (Mood-based)
+    function wishGen(){
+      let moods=["happy","chill","romantic","adventurous","dreamy"];
+      let mood=moods[Math.floor(Math.random()*moods.length)];
+      let txt={
+        happy:`${userName}, may laughter hug you all day. 😊`,
+        chill:`Relax, ${userName}! Here’s a tiny wish: Peace and comfort all day long. 🌈`,
+        romantic:`For ${userName}: Every heartbeat, every cricket match, every sunset—wishing you new joys.`,
+        adventurous:`May today be full of surprises and victories (and one epic six)!`,
+        dreamy:`Wishing all your sweetest dreams come true tonight. 🌙`
+      }[mood];
+      document.getElementById('outputBox').style.display='block';
+      document.getElementById('outputBox').innerText=`🌟 Mood: ${mood} — ${txt}`;
+      outputConfetti();emojiRain();playSound();
+    }
+    // Add button to page dynamically for wish generator
+    let wishBtn=document.createElement("button");
+    wishBtn.className="btn";
+    wishBtn.innerText="Wish Generator 🌟";
+    wishBtn.onclick=wishGen;
+    document.querySelector(".card").insertBefore(wishBtn,document.getElementById("footer"));
+
+    // MINI-QUIZ
+    const quiz=[{q:`What is my favorite cricket team?`,o:['India','Australia','RCB','CSK'],a:0},
+      {q:`How do I feel when you text 'hiii'?`,o:['Normal','Moody','Instantly Happy','Sleepy'],a:2},
+      {q:`What would I pick for a date?`,o:['Anime marathon','Cricket match','Pizza night','All of these!'],a:3}
+    ];
+    let quizCurr=0,quizScore=0;
+    function showQuiz(){document.getElementById('quizSec').style.display='block';quizCurr=0;quizScore=0;document.getElementById('quizResult').innerText='';showQ();outputConfetti();playSound();}
+    function showQ(){
+      let qq=document.getElementById('quizQ');
+      let qb=document.getElementById('quizBtns');
+      qq.innerHTML='<b>Q'+(quizCurr+1)+":</b> "+quiz[quizCurr].q;
+      qb.innerHTML='';
+      quiz[quizCurr].o.forEach((o,i)=>{
+        let btn=document.createElement('button');
+        btn.className="theme-btn";btn.innerText=o;
+        btn.onclick=function(){quizClick(i);};
+        qb.appendChild(btn);
+      });
+    }
+    function quizClick(i){
+      if(i===quiz[quizCurr].a){quizScore++;playSound();outputConfetti();}
+      quizCurr++;
+      if(quizCurr<quiz.length)showQ();
+      else{let msg=["Oops! Try again?","Not bad!","You really know me!","YOU NAILED IT!"];
+        let mark=(quizScore===3)?3:((quizScore===2)?2:((quizScore===1)?1:0));
+        document.getElementById('quizQ').innerHTML="";
+        document.getElementById('quizBtns').innerHTML="";
+        document.getElementById('quizResult').innerText=`Score: ${quizScore}/3 • ${msg[mark]}`;outputConfetti();playSound();}
+    }
+    function resetQuiz(){showQuiz();}
+    function hideQuiz(){document.getElementById('quizSec').style.display='none';}
+
+    // PARTY MODE: activate emoji rain and crazy color
+    document.getElementById('partyBtn').onclick=partyMode;
+
+    // SHAKE DETECT (for mobile)
+    let lastX=0,lastY=0,lastZ=0,shakeTh=15;
+    window.addEventListener("devicemotion",function(e){
+      let acc=e.accelerationIncludingGravity;
+      let diff=Math.abs(acc.x-lastX)+Math.abs(acc.y-lastY)+Math.abs(acc.z-lastZ);
+      if(diff>shakeTh){partyMode();playSound();}
+      lastX=acc.x;lastY=acc.y;lastZ=acc.z;
+    });
+  </script>
+</body>
+</html>
+
